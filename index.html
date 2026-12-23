@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tasklar</title>
+<meta name="theme-color" content="#08090B">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tasklar">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAFbElEQVR4AexZC2xTVRhu771993Yde8jIRtjmFiYzSxaMRo0DcUpEg1FnNtcNYnABEw3zDWhI8BExMboEDUGHjm0wecRHMCCPiYY4ZCREE7GOKUvJhDHYo7dd27X3Xk9zsrPTduvuac8dLGnz7993/vuf//zf+c/tPeeW0RkNc1oYzRz/pAjc7AKmKpCqQJIzkFpCSU5g0t1TFVAwhezdC+1nG9Odm0yvLlPgTuaiegWY/Hn2/Wu5wkw2y2rZVMmWzidLcCZv1QnwLbVaqwGlwZXmIEwFqEvA0vSEbknElEsjPip5oyAqEjBUlZkcd6GRIJAGBAhoabUIsEVZ1qYnY7OUrrhjjclY1CFg0dv21mkNXFRmMvhcnQsV4Hc9wxZkRGUPmtSnH8SkXwFDwz2GlSUgdKzMAQJs2QLrtkdjU4eWW55AmtHW8qxWx8J0gQ71XgcaifQf5TsYRCZYQsA7vtiaq9m8dOQjjfo8jd+gJgDilVGg6Qo1AqbGCv3yIjw54bkODVYNcEmm/RUEYtIhwC3NM29+CIRDMvbxqeCpXjbHhiwAiLQfAiAmBQLaLIut1aFlJkMFu11j750IR48kIN2aS4hvrmayrSBdKOKA4K5v18gyaDLzeaCRGGuXmt54cFp5ZRlbnoucFYLJaVPYIcrN/PbD+vsKcKOwrkO+5oEWJicNAqjNLz1geX3FtLK5Mv34BmN99PYJ9p1OJ0VAt6LYvLECD+1558fQr33IElUBZI8DzFsfiXM19lLiBJg8O9gy4BEDx5z+T37BLaJrGG8qwcEzk/yV+CdOgG+tZewmNIbYPyJsOICaEAQ6zkveAMQKte/T0wo9oVuCBCwfrNLduQCGgNq9Zq9mxA8x0sETPUMLtw2v3Dmy+otY8TWfQZ4QeLYewVcgNMbXiRDQP77E9Py9eFzhzcPi+X7cgmOx+3Lo9KUokW+MGWvKcbfA4T/9O8imH3QnJgAO6fxnT4OeSAJH/wp83oWaSoCWN9g66rVmPXIO9QwK66NXILoaB5ARkI0c31aHDwyWuP+rs9z9+bHCFmdONzD/ZQ2ba0dXJcHvrt2j8QWRRTkgI2Dd/phucTYenbEY0jrW2L9bFyvpXY327pdxZ4jBF2X0rmn9AenfIXiVVJMQsBtjD+nxx+MKMriKQtxHv7oUPM5wi/ejn4JHnbiFCBMQ4MpyiUJDZ65ksmLs4mx+x1PQDnXg5N++98O7JthMQBMQCP3cO97ZQzqGeGlibdgMfLsDv39CriGhYT9pwCh/AgKgp7uqZdTR6v3wZBwJdruAJxLx4iDEtt3V3KKIk75Q2xb76IDOyjUZARA3eMTp294ZR/BNvyxKUl94N2F+q1K/vBh0RyI0fC1eGEDNhAExgRlHAq+0kE/4TCzJ+lV3mBsj3kv7dnUFDv2B3JIB9AnoSm5DCYk9g2xRJr+zClkACJ5zebf8AAAVoUyAWTQvnNbEnzzg5vdFPPjEa4Lb0aaRwsedCa+k/lMmwBZn4ekYasq5/Ezc4q5rlwe9uCVJrC4B8JzG8xNe+148dxm3JI/VJYDn5z/4e2D3b7iFCqZMgLs9YgmhFEMXrnpePISaFAFtApG/x8BEpeExd/UezbgIm3Q1TQLaTAv+cxhMVJYkcONK/fRfKsL4NAmAr3wYFNfed4+HusjO6Xj3GTFVAoXRN0D4lNgU8Z5ixoRIHWgSAC9a8OHDp8QXDuIWNTBNAlLfxM5ZowFHTbejVeMdVyNpPCZNAuPHnL7WbhhdWLtP+ucGxKpqmgTAmxLvxm+vZ2wBEuy8qGreKDhNAijobIIUgdmc7anGSlVgqlmZTVuqArM521ONlarAVLNCYkvW938AAAD//4JBMQ8AAAAGSURBVAMAl07ekANFaWwAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --bg:#08090B;--bg2:#0D0F12;--card:#121418;--elev:#181B20;--line:#252930;--fg:#F5F5F5;--muted:#9298A2;
+  --ok:#22C55E;--warn:#F59E0B;--bad:#EF4444;--acc:#3B82F6;color-scheme:dark;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);
+  --tabh:0px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}
+button{-webkit-appearance:none;appearance:none;cursor:pointer}
+[hidden]{display:none!important}
+h1{font-size:24px;margin:0;font-weight:650}
+h2{font-size:17px;margin:0;font-weight:650;overflow-wrap:anywhere}
+/* 16px не даёт iOS увеличивать экран при вводе */
+input,select{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;font-size:16px;min-height:44px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+label{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--elev);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:44px;font-size:14px}
+.btn:hover{background:var(--line)}
+.btn:disabled{opacity:.5}
+.btn.pri{background:var(--fg);color:var(--bg);border-color:transparent;font-weight:600}
+.btn.pri:hover{opacity:.88}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}
+.linkb{background:none;border:0;padding:8px 0;min-height:40px;font-size:13px;color:var(--fg)}
+.linkb:hover{text-decoration:underline}
+.logo{font-weight:750;letter-spacing:.01em;font-size:20px}
+.logo small{display:block;letter-spacing:.02em;font-weight:500;color:var(--muted);font-size:12px}
+
+/* вход */
+.auth{min-height:100dvh;display:grid;place-items:center;align-content:center;padding:calc(16px + var(--sat)) max(16px,var(--sar)) calc(16px + var(--sab)) max(16px,var(--sal))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.authcard{width:min(420px,100%);display:grid;gap:14px}
+.authcard form{display:grid;gap:12px}
+.links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.err{color:var(--bad);font-size:13px;margin:0}.err:empty{display:none}
+
+/* экран входа Tasklar */
+.login{--neon:#19F58C;position:relative;overflow:hidden;min-height:100dvh;display:flex;background:#050807;padding:calc(24px + var(--sat)) max(24px,var(--sar)) calc(24px + var(--sab)) max(24px,var(--sal))}
+.login-box{position:relative;z-index:1;width:min(440px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;text-align:center}
+.brand svg{width:66px;height:76px;color:var(--neon);filter:drop-shadow(0 0 14px rgba(25,245,140,.55))}
+.brand h1{font-size:clamp(44px,13vw,60px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.brand p{margin:6px 0 0;color:var(--muted);font-size:clamp(14px,4.2vw,18px)}
+.brand:after{content:"";display:block;width:52px;height:4px;border-radius:9px;background:#1DBF6E;margin:14px auto 16px}
+.login form{display:grid;gap:14px}
+.field{display:flex;align-items:center;gap:14px;background:#0D0F11;border:1px solid #22262B;border-radius:18px;padding:0 8px 0 22px;min-height:62px;color:var(--muted);text-align:left}
+.field:focus-within{border-color:#1DBF6E;box-shadow:0 0 0 1px #1DBF6E,0 0 18px rgba(25,245,140,.2)}
+.field>svg{width:24px;height:24px;flex:none}
+.field input{flex:1;min-width:0;background:transparent;border:0;outline:0;padding:0;min-height:56px;color:var(--fg);font-size:17px}
+.field input:-webkit-autofill{-webkit-box-shadow:0 0 0 40px #0D0F11 inset;-webkit-text-fill-color:var(--fg)}
+.field .icon svg{width:24px;height:24px}
+.go{position:relative;margin-top:8px;min-height:62px;border:0;border-radius:18px;background:#F1F2F2;color:#08090B;font-size:19px;font-weight:700;box-shadow:-8px 0 32px rgba(25,245,140,.18)}
+.go:disabled{opacity:.6}
+.go svg{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:26px;height:26px}
+.glink{background:none;border:0;color:#2EDB85;font-weight:600;font-size:16px;min-height:44px;padding:0 6px}
+.switch{color:var(--muted);font-size:15px;margin-top:14px}
+.deco{position:absolute;pointer-events:none}
+.orb{border-radius:50%;width:460px;height:460px;border:2px solid transparent}
+.orb.a{left:-230px;top:-320px;border-bottom-color:var(--neon);border-right-color:rgba(25,245,140,.45);box-shadow:inset -18px -26px 60px -18px rgba(25,245,140,.45)}
+.orb.b{right:-260px;bottom:-290px;border-top-color:var(--neon);border-left-color:rgba(25,245,140,.45);box-shadow:inset 18px 26px 60px -18px rgba(25,245,140,.45)}
+.orb.c{right:-360px;top:28%;border-left-color:rgba(25,245,140,.35);border-top-color:rgba(25,245,140,.35);box-shadow:inset 14px 14px 50px -20px rgba(25,245,140,.35)}
+.tile{width:80px;height:80px;border-radius:22px;border:1px solid #1D2A25;background:rgba(20,28,25,.6);display:grid;place-items:center;color:#4F8A72}
+.tile svg{width:36px;height:36px}
+.t1{right:12%;top:9%;transform:rotate(14deg)}
+.t2{left:6%;top:21%;transform:rotate(-20deg)}
+.t3{left:11%;bottom:8%;transform:rotate(-22deg);width:62px;height:62px;opacity:.6}
+.spark{right:8%;top:25%;width:36px;height:36px;color:#1DBF6E}
+@media (max-width:500px){.t2{top:17%;width:66px;height:66px}.spark{right:5%}}
+@media (max-height:760px){.orb.b{bottom:-360px}.brand svg{width:44px;height:52px}.brand h1{font-size:42px}.brand:after{margin:8px auto 6px}.login-box{gap:8px}.field,.go{min-height:54px}.field input{min-height:50px}.switch{margin-top:4px}}
+
+/* каркас */
+.left{padding:calc(14px + var(--sat)) max(14px,var(--sar)) 0 max(14px,var(--sal))}
+main{padding:calc(14px + var(--sat)) max(14px,var(--sar)) 0 max(14px,var(--sal));min-width:0}
+.shell{padding-bottom:calc(var(--tabh) + var(--sab))}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;min-height:44px}
+.sub{color:var(--muted);font-size:13px}
+.sync{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--muted);white-space:nowrap}
+.sync.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.sync.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 50%,var(--line))}
+.banner{border:1px solid var(--warn);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+
+/* раздел */
+.sec-head{display:flex;align-items:center;gap:8px}
+.sec-head h2{flex:1;min-width:0}
+.count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.icon{background:none;border:0;border-radius:10px;min-width:40px;min-height:40px;display:grid;place-items:center;color:var(--muted);flex:none;padding:0}
+.icon:hover{background:var(--elev);color:var(--fg)}
+.icon svg{width:20px;height:20px}
+.prog{display:flex;align-items:center;gap:10px;margin:8px 0 12px}
+.bar{flex:1;height:7px;background:var(--line);border-radius:9px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:var(--ok);transition:width .45s ease,box-shadow .3s}
+.bar i.on{box-shadow:0 0 8px color-mix(in srgb,var(--ok) 80%,transparent),0 0 16px color-mix(in srgb,var(--ok) 45%,transparent)}
+.pct{font-size:13px;font-weight:600;color:var(--ok);min-width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.tasks{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+.task{display:flex;align-items:center;gap:4px;background:var(--elev);border:1px solid var(--line);border-radius:12px;padding:3px 4px;min-height:52px}
+.check{background:none;border:0;width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0}
+.check i{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
+.check:hover i{border-color:var(--ok)}
+.task.done .check i{background:var(--ok);border-color:var(--ok);color:#06140b}
+.title{flex:1;min-width:0;background:none;border:0;text-align:left;padding:8px 2px;min-height:44px;font-weight:550;overflow-wrap:anywhere;white-space:pre-wrap}
+.task.done .title{text-decoration:line-through;color:var(--muted);font-weight:450}
+.task.done{background:var(--bg2)}
+.star.on,.star.on:hover{color:var(--warn)}
+.star.on svg{fill:currentColor}
+.donebtn{justify-self:start;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:36px;font-size:13px;font-weight:600;color:var(--muted);margin:4px 0}
+.empty{color:var(--muted);font-size:13px;padding:6px 4px}
+.add{display:flex;gap:8px;margin-top:10px}
+.add input{flex:1;min-width:0}
+.add button{flex:none;width:44px;font-size:22px;padding:0}
+
+/* левый столбец и большой список */
+.left{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - var(--tabh) - var(--sab))}
+.left .head{margin:0}
+.side-list{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-content:start;flex:1;min-height:0}
+.side-bottom{position:sticky;bottom:calc(var(--tabh) + var(--sab));background:inherit;padding:8px 0;display:grid;gap:4px}
+.side-bottom .foot{margin:0}
+.addsec{min-height:48px;width:100%}
+.left{background:var(--bg)}
+main{display:flex;flex-direction:column;min-height:calc(100dvh - var(--tabh) - var(--sab))}
+main .banner{flex:none}
+#main{flex:1;display:flex;flex-direction:column}
+.big{flex:1;display:flex;flex-direction:column}
+.big .sec-head h2{font-size:32px;font-weight:750;line-height:1.2}
+.big .prog{margin:12px 0 16px}
+.big .tasks{gap:6px;align-content:start;flex:1;padding-bottom:12px}
+.big .task{background:var(--card);min-height:60px;border-radius:14px;padding:4px 8px}
+.big .task.done{background:var(--bg2)}
+.big .donebtn{margin:10px 0 4px}
+.big .add{position:sticky;bottom:calc(var(--tabh) + var(--sab));background:var(--bg);margin:0;padding:8px 0 12px;gap:0}
+.big .add input{order:2;min-height:56px;border-radius:0 14px 14px 0;border-left:0;background:var(--elev)}
+.big .add button{order:1;width:56px;min-height:56px;border-radius:14px 0 0 14px;border-right:0;font-size:26px}
+.big .add input:focus{outline-offset:-2px}
+.foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+
+.folder{display:grid;gap:8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px}
+.folder:hover{background:var(--elev)}
+.folder.sel{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card));box-shadow:0 0 0 1px color-mix(in srgb,var(--ok) 45%,transparent),0 0 16px color-mix(in srgb,var(--ok) 22%,transparent)}
+.f-top,.f-bot{display:flex;align-items:center;gap:10px}
+.f-top svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.folder.sel .f-top svg{color:var(--ok)}
+.f-top b{flex:1;min-width:0;font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.back{display:none;align-self:flex-start;margin-bottom:8px}
+
+@media (max-width:767px){
+  .back{display:inline-flex}
+  .shell[data-open="0"] main{display:none}
+  .shell[data-open="1"] .left{display:none}
+}
+@media (min-width:768px){
+  .shell{display:grid;grid-template-columns:clamp(300px,32vw,400px) minmax(0,1fr);padding:0}
+  .left{position:sticky;top:0;height:100dvh;min-height:0;background:var(--bg2);border-right:1px solid var(--line);padding:calc(18px + var(--sat)) 12px var(--sab) calc(12px + var(--sal))}
+  .side-list{overflow:auto}
+  .side-bottom{position:static;padding:0 0 12px}
+  main{min-height:100dvh;padding:calc(18px + var(--sat)) max(24px,var(--sar)) 0 24px}
+  .big .add{bottom:0;padding-bottom:calc(16px + var(--sab))}
+}
+
+/* окна */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20;overscroll-behavior:contain}
+.modal form{width:100%;max-height:92dvh;overflow:auto;display:grid;gap:12px;border-radius:18px 18px 0 0;padding:18px max(16px,var(--sar)) calc(16px + var(--sab)) max(16px,var(--sal))}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+@media (min-width:768px){.modal{align-items:center;padding:16px}.modal form{width:min(480px,100%);border-radius:16px;padding:18px}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tabh) + var(--sab) + 72px);background:var(--fg);color:var(--bg);padding:8px 8px 8px 16px;border-radius:12px;z-index:30;width:max-content;max-width:calc(100vw - 32px);display:flex;gap:12px;align-items:center}
+.toast button{background:var(--bg);color:var(--fg);border:0;border-radius:8px;min-height:36px;padding:0 12px}
+@media (min-width:768px){.toast{bottom:calc(20px + var(--sab))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="layer"></div>
+<div id="toast"></div>
+<noscript>Для работы нужен JavaScript.</noscript>
+
+<script>
+/* =====================================================================
+   НАСТРОЙКА FIREBASE
+   Замените значения ниже на свои из Firebase Console:
+   Project settings → Your apps → Web app → SDK setup and configuration.
+   Пока здесь пусто, приложение работает без входа и хранит задачи
+   только на этом устройстве.
+   ===================================================================== */
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCRlBjQz1LRG0q4lAMRDr3kdeA3Z-1lNSM",
+  authDomain: "tasklar-bd52b.firebaseapp.com",
+  projectId: "tasklar-bd52b",
+  storageBucket: "tasklar-bd52b.firebasestorage.app",
+  messagingSenderId: "229945674250",
+  appId: "1:229945674250:web:d228f1e1072158a1326df3"
+};
+</script>
+
+<script type="module">
+const SDK = "https://www.gstatic.com/firebasejs/13.5.1/";
+const CFG = window.FIREBASE_CONFIG;
+const CLOUD = !!(CFG.apiKey && CFG.projectId);
+const LOCAL_KEY = "nexus-tasks-v1", UI_KEY = "nexus-tasks-ui";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch { return d; } };
+const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
+
+const ICON = {
+  star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
+  dots: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  folder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 014.5 5h5l2 2.5h8A1.5 1.5 0 0121 9v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 3L5 13.5h6L10 21l9-11h-6z"/></svg>'
+};
+
+const data = { sections: new Map(), tasks: new Map() };
+const ui = Object.assign({ sel: "quick", closed: {} }, read(UI_KEY, {}));
+ui.open = false; // на телефоне начинаем со списка разделов
+const drafts = {};
+let store = null, sync = { text: "", cls: "" }, banner = "";
+
+/* ---------- хранилище ---------- */
+/* Операция: [коллекция, id, поля] изменить, [коллекция, id, null] удалить. */
+function applyLocal(ops) {
+  for (const [col, id, val] of ops) {
+    if (val === null) data[col].delete(id);
+    else data[col].set(id, { ...data[col].get(id), ...val, id });
+  }
+}
+function localStore() {
+  const saved = read(LOCAL_KEY, {});
+  for (const col of ["sections", "tasks"]) data[col] = new Map((saved[col] || []).map(x => [x.id, x]));
+  sync = { text: "Только это устройство", cls: "warn" };
+  return {
+    commit(ops) {
+      applyLocal(ops);
+      if (!write(LOCAL_KEY, { sections: [...data.sections.values()], tasks: [...data.tasks.values()] }))
+        banner = "Браузер не даёт сохранить данные: после закрытия страницы они пропадут.";
+      renderApp();
+    }
+  };
+}
+const commit = ops => ops.length && store.commit(ops);
+
+/* ---------- данные ---------- */
+function sectionList() {
+  const main = { id: "main", name: "Задачи", createdAt: 0, ...data.sections.get("main") };
+  const rest = [...data.sections.values()].filter(s => s.id !== "main" && s.id !== "quick")
+    .sort((a, b) => a.createdAt - b.createdAt);
+  return [main, ...rest];
+}
+const allSections = () => [{ id: "quick", name: "Быстрые задачи" }, ...sectionList()];
+function stats(id) {
+  const list = tasksOf(id), done = list.filter(t => t.done).length;
+  return { all: list.length, done, pct: list.length ? Math.round(done / list.length * 100) : 0 };
+}
+function openSection(id) {
+  ui.sel = id; ui.open = true; write(UI_KEY, ui);
+  document.querySelector(".shell").dataset.open = 1;
+  renderApp(); scrollTo(0, 0);
+}
+function tasksOf(secId) {
+  const known = new Set(["quick", ...sectionList().map(s => s.id)]);
+  return [...data.tasks.values()].filter(t => (known.has(t.sectionId) ? t.sectionId : "main") === secId);
+}
+
+/* ---------- экран приложения ---------- */
+function shell() {
+  $("root").innerHTML = `
+  <div class="shell" data-open="${ui.open ? 1 : 0}">
+    <aside class="left">
+      <div class="head"><div class="logo">Tasklar<small>${new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" })}</small></div><span class="sync" data-sync></span></div>
+      <div class="side-list" id="side"></div>
+      <div class="side-bottom">
+        <button class="btn pri addsec" data-act="new-section">＋ Добавить раздел</button>
+        <div class="foot" data-foot></div>
+      </div>
+    </aside>
+    <main>
+      <button class="btn back" data-act="back">‹ Разделы</button>
+      <div id="banner" class="banner" hidden></div>
+      <div id="main"></div>
+    </main>
+  </div>`;
+}
+
+/* Карточка раздела создаётся один раз, дальше меняется только список:
+   так на iPhone не закрывается клавиатура во время ввода. */
+function makeCard(id) {
+  const el = document.createElement("section");
+  el.className = "card";
+  el.dataset.sec = id;
+  el.innerHTML = `
+    <div class="sec-head"><h2></h2><span class="count"></span><button class="icon" data-act="sec-menu" aria-label="Настройки раздела">${ICON.dots}</button></div>
+    <div class="prog"><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><span class="pct"></span></div>
+    <div class="tasks"></div>
+    <form class="add" data-form="add"><input placeholder="${id === "quick" ? "Быстрая задача…" : "Добавить задачу…"}" maxlength="500" enterkeyhint="done" autocomplete="off" aria-label="Новая задача"><button class="btn" aria-label="Добавить">＋</button></form>`;
+  return el;
+}
+const taskHtml = t => `
+  <div class="task ${t.done ? "done" : ""}" data-id="${esc(t.id)}">
+    <button class="check" data-act="toggle" aria-label="${t.done ? "Вернуть в работу" : "Выполнить"}" aria-pressed="${!!t.done}"><i>${t.done ? "✓" : ""}</i></button>
+    <button class="title" data-act="edit">${esc(t.title)}</button>
+    <button class="icon star ${t.star ? "on" : ""}" data-act="star" aria-label="Важное" aria-pressed="${!!t.star}">${ICON.star}</button>
+  </div>`;
+
+function fillCard(el, sec) {
+  const all = tasksOf(sec.id);
+  const open = all.filter(t => !t.done).sort((a, b) => (!!b.star - !!a.star) || a.createdAt - b.createdAt);
+  const done = all.filter(t => t.done).sort((a, b) => (b.doneAt || 0) - (a.doneAt || 0));
+  const pct = all.length ? Math.round(done.length / all.length * 100) : 0;
+  el.querySelector("h2").textContent = sec.name;
+  el.querySelector(".count").textContent = all.length ? `${done.length} из ${all.length}` : "";
+  el.querySelector(".pct").textContent = pct + "%";
+  const fill = el.querySelector(".bar i");
+  fill.style.width = pct + "%";
+  fill.classList.toggle("on", pct > 0);
+  el.querySelector(".bar").setAttribute("aria-valuenow", pct);
+  const closed = ui.closed[sec.id];
+  el.querySelector(".tasks").innerHTML =
+    (open.map(taskHtml).join("") || `<div class="empty">${done.length ? "Всё выполнено 🎉" : "Пока нет задач"}</div>`) +
+    (done.length ? `<button class="donebtn" data-act="fold" aria-expanded="${!closed}">${closed ? "›" : "⌄"} Выполнено · ${done.length}</button>` + (closed ? "" : done.map(taskHtml).join("")) : "");
+}
+
+function renderApp() {
+  if (!$("side")) return;
+  const secs = allSections();
+  const cur = secs.find(s => s.id === ui.sel) || secs[0];
+
+  $("side").innerHTML = secs.map(s => {
+    const { all, done, pct } = stats(s.id);
+    return `<button class="folder ${s.id === cur.id ? "sel" : ""}" data-act="open" data-go="${esc(s.id)}" aria-current="${s.id === cur.id}">
+      <span class="f-top">${s.id === "quick" ? ICON.bolt : ICON.folder}<b>${esc(s.name)}</b><span class="count">${all ? `${done} из ${all}` : ""}</span></span>
+      <span class="f-bot"><span class="bar"><i class="${pct ? "on" : ""}" style="width:${pct}%"></i></span><span class="pct">${pct}%</span></span>
+    </button>`;
+  }).join("");
+
+  const big = $("main");
+  if (!big.firstChild) {
+    const el = makeCard(cur.id);
+    el.className = "big";
+    big.append(el);
+  }
+  const el = big.firstChild, input = el.querySelector(".add input");
+  if (el.dataset.shown !== cur.id) {
+    // у каждого раздела свой недописанный текст
+    if (el.dataset.shown) drafts[el.dataset.shown] = input.value;
+    input.value = drafts[cur.id] || "";
+    el.dataset.shown = el.dataset.sec = cur.id;
+    input.placeholder = "Добавить задачу";
+  }
+  fillCard(el, cur);
+
+  $("banner").hidden = !banner;
+  $("banner").textContent = banner;
+  document.querySelectorAll("[data-sync]").forEach(e => { e.textContent = sync.text; e.className = "sync " + sync.cls; });
+  document.querySelectorAll("[data-foot]").forEach(e => {
+    e.innerHTML = CLOUD && store?.email ? `<span>${esc(store.email)}</span><button class="linkb" data-act="logout">Выйти</button>` : "";
+  });
+}
+
+/* ---------- окна и уведомления ---------- */
+function modal(html, onSubmit) {
+  $("layer").innerHTML = `<div class="modal"><form class="card" role="dialog" aria-modal="true">${html}</form></div>`;
+  const form = $("layer").querySelector("form");
+  form.onsubmit = e => { e.preventDefault(); if (onSubmit(new FormData(form)) !== false) closeModal(); };
+  const inp = form.querySelector("input");
+  if (inp) { inp.focus(); inp.select(); }
+  return form;
+}
+const closeModal = () => $("layer").innerHTML = "";
+
+let toastTimer;
+function toast(msg, undo) {
+  clearTimeout(toastTimer);
+  $("toast").innerHTML = `<div class="toast" role="status"><span>${esc(msg)}</span>${undo ? "<button>Отменить</button>" : ""}</div>`;
+  if (undo) $("toast").querySelector("button").onclick = () => { undo(); $("toast").innerHTML = ""; };
+  toastTimer = setTimeout(() => $("toast").innerHTML = "", undo ? 6000 : 4000);
+}
+
+function newSection() {
+  modal(`<h2>Новый раздел</h2>
+    <label>Название<input name="name" required maxlength="60" placeholder="Например: Школа" autocomplete="off"></label>
+    <div class="acts"><button type="button" class="btn" data-act="close">Отмена</button><button class="btn pri">Создать</button></div>`, f => {
+    const name = f.get("name").trim();
+    if (!name) return false;
+    const id = uid();
+    commit([["sections", id, { name, createdAt: Date.now() }]]);
+    openSection(id);
+    document.querySelector(".folder.sel")?.scrollIntoView({ block: "nearest" });
+  });
+}
+
+function sectionMenu(id) {
+  const quick = id === "quick";
+  const sec = quick ? { name: "Быстрые задачи" } : sectionList().find(s => s.id === id);
+  if (!sec) return;
+  const doneN = tasksOf(id).filter(t => t.done).length;
+  const form = modal(`<h2>${esc(sec.name)}</h2>
+    ${quick ? "" : `<label>Название раздела<input name="name" required maxlength="60" value="${esc(sec.name)}" autocomplete="off"></label>`}
+    ${doneN ? `<button type="button" class="btn" data-x="clear">Удалить выполненные (${doneN})</button>` : ""}
+    ${quick || id === "main" ? "" : `<button type="button" class="btn danger" data-x="del">Удалить раздел</button>`}
+    <div class="acts"><button type="button" class="btn" data-act="close">Закрыть</button>${quick ? "" : `<button class="btn pri">Сохранить</button>`}</div>`, f => {
+    const name = (f.get("name") || "").trim();
+    if (!name) return false;
+    commit([["sections", id, { name, createdAt: sec.createdAt }]]);
+  });
+  form.querySelector("[data-x=clear]")?.addEventListener("click", () => {
+    const gone = tasksOf(id).filter(t => t.done);
+    commit(gone.map(t => ["tasks", t.id, null]));
+    closeModal();
+    toast("Выполненные удалены", () => commit(gone.map(t => ["tasks", t.id, t])));
+  });
+  form.querySelector("[data-x=del]")?.addEventListener("click", () => {
+    const n = tasksOf(id).length;
+    modal(`<h2>Удалить раздел «${esc(sec.name)}»?</h2><div class="sub">Задач внутри: ${n}. Они удалятся вместе с разделом.</div>
+      <div class="acts"><button type="button" class="btn" data-act="close">Отмена</button><button class="btn danger">Удалить</button></div>`, () => {
+      commit([...tasksOf(id).map(t => ["tasks", t.id, null]), ["sections", id, null]]);
+    });
+  });
+}
+
+function editTask(id) {
+  const t = data.tasks.get(id);
+  if (!t) return;
+  const opts = [{ id: "quick", name: "Быстрые задачи" }, ...sectionList()]
+    .map(s => `<option value="${esc(s.id)}" ${s.id === t.sectionId ? "selected" : ""}>${esc(s.name)}</option>`).join("");
+  const form = modal(`<h2>Задача</h2>
+    <label>Текст<input name="title" required maxlength="500" value="${esc(t.title)}" autocomplete="off"></label>
+    <label>Раздел<select name="sec">${opts}</select></label>
+    <button type="button" class="btn danger" data-x="del">Удалить задачу</button>
+    <div class="acts"><button type="button" class="btn" data-act="close">Отмена</button><button class="btn pri">Сохранить</button></div>`, f => {
+    const title = f.get("title").trim();
+    if (!title) return false;
+    if (data.tasks.has(id)) commit([["tasks", id, { title, sectionId: f.get("sec") }]]);
+  });
+  form.querySelector("[data-x=del]").onclick = () => {
+    const copy = { ...data.tasks.get(id) };
+    commit([["tasks", id, null]]);
+    closeModal();
+    toast("Задача удалена", () => commit([["tasks", id, copy]]));
+  };
+}
+
+/* ---------- события ---------- */
+document.addEventListener("click", e => {
+  if (e.target.classList.contains("modal")) return closeModal();
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act, id = b.closest("[data-id]")?.dataset.id, sec = b.closest("[data-sec]")?.dataset.sec;
+  const t = id && data.tasks.get(id);
+  if (act === "toggle" && t) commit([["tasks", id, { done: !t.done, doneAt: t.done ? 0 : Date.now() }]]);
+  else if (act === "star" && t) commit([["tasks", id, { star: !t.star }]]);
+  else if (act === "edit") editTask(id);
+  else if (act === "fold") { ui.closed[sec] = !ui.closed[sec]; write(UI_KEY, ui); renderApp(); }
+  else if (act === "sec-menu") sectionMenu(sec);
+  else if (act === "new-section") newSection();
+  else if (act === "close") closeModal();
+  else if (act === "open") openSection(b.dataset.go);
+  else if (act === "back") { ui.open = false; document.querySelector(".shell").dataset.open = 0; }
+  else if (act === "logout") store.logout();
+});
+document.addEventListener("submit", e => {
+  if (e.target.dataset.form !== "add") return;
+  e.preventDefault();
+  const input = e.target.querySelector("input"), title = input.value.trim();
+  if (!title) return;
+  input.value = "";
+  commit([["tasks", uid(), { title, sectionId: e.target.closest("[data-sec]").dataset.sec, done: false, star: false, createdAt: Date.now(), doneAt: 0 }]]);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+/* ---------- Firebase: вход и синхронизация ---------- */
+const AUTH_ERRORS = {
+  "auth/invalid-credential": "Неверный email или пароль.",
+  "auth/invalid-email": "Проверьте email.",
+  "auth/email-already-in-use": "Такой аккаунт уже есть. Нажмите «Войти».",
+  "auth/weak-password": "Пароль должен быть не короче 6 символов.",
+  "auth/too-many-requests": "Слишком много попыток. Подождите немного.",
+  "auth/network-request-failed": "Нет соединения с интернетом.",
+  "auth/operation-not-allowed": "В Firebase не включён вход по Email/Password.",
+  "auth/admin-restricted-operation": "Регистрация новых аккаунтов отключена."
+};
+
+async function startCloud() {
+  $("root").innerHTML = `<div class="auth"><div class="logo">Tasklar</div></div>`;
+  const [{ initializeApp }, A, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(`${SDK}firebase-${m}.js`)));
+  const app = initializeApp(CFG), auth = A.getAuth(app);
+  const db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) });
+  let unsub = [];
+
+  A.onAuthStateChanged(auth, user => {
+    unsub.forEach(u => u()); unsub = [];
+    data.sections.clear(); data.tasks.clear(); banner = ""; closeModal(); $("toast").innerHTML = "";
+    if (!user) { store = null; return loginScreen(A, auth); }
+
+    const ref = (col, id) => F.doc(db, "users", user.uid, col, id);
+    const fail = err => {
+      banner = err.code === "permission-denied"
+        ? "Firebase не разрешает доступ. Проверьте, что опубликованы правила Firestore."
+        : "Ошибка синхронизации: " + (err.code || err.message);
+      renderApp();
+    };
+    store = {
+      email: user.email,
+      logout: () => A.signOut(auth),
+      commit(ops) {
+        // не ждём ответа сервера: без интернета запись уйдёт позже
+        for (let i = 0; i < ops.length; i += 450) {
+          const batch = F.writeBatch(db);
+          for (const [col, id, val] of ops.slice(i, i + 450))
+            val === null ? batch.delete(ref(col, id)) : batch.set(ref(col, id), { ...val, id }, { merge: true });
+          batch.commit().catch(fail);
+        }
+      }
+    };
+
+    const state = {};
+    let migrated = false;
+    shell();
+    sync = { text: "Загрузка…", cls: "" };
+    renderApp();
+    for (const col of ["sections", "tasks"]) {
+      unsub.push(F.onSnapshot(F.collection(db, "users", user.uid, col), { includeMetadataChanges: true }, snap => {
+        data[col] = new Map(snap.docs.map(d => [d.id, { ...d.data(), id: d.id }]));
+        state[col] = snap.metadata;
+        const metas = Object.values(state);
+        sync = metas.some(m => m.fromCache) ? { text: "Офлайн", cls: "warn" }
+          : metas.some(m => m.hasPendingWrites) ? { text: "Сохраняю…", cls: "" }
+          : { text: "Синхронизировано", cls: "ok" };
+        renderApp();
+        // задачи, добавленные до подключения Firebase, переносим в пустой аккаунт
+        if (!migrated && metas.length === 2 && metas.every(m => !m.fromCache)) {
+          migrated = true;
+          const old = read(LOCAL_KEY, null);
+          if (old && !data.tasks.size && !data.sections.size) {
+            commit(["sections", "tasks"].flatMap(c => (old[c] || []).map(x => [c, x.id, x])));
+            try { localStorage.removeItem(LOCAL_KEY); } catch {}
+          }
+        }
+      }, fail));
+    }
+  });
+}
+
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const EYE = '<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+
+function loginScreen(A, auth) {
+  $("root").innerHTML = `
+  <div class="login">
+    <div class="deco orb a"></div><div class="deco orb b"></div><div class="deco orb c"></div>
+    <div class="deco tile t1">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</div>
+    <div class="deco tile t2">${svg('<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>')}</div>
+    <div class="deco tile t3"></div>
+    <svg class="deco spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c1.3 7.2 4.8 10.700 12 12-7.200 1.300-10.700 4.800-12 12-1.300-7.200-4.800-10.700-12-12C7.200 10.700 10.700 7.200 12 0z"/></svg>
+    <div class="login-box">
+      <div class="brand">
+        <svg viewBox="0 0 24 28" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linejoin="round" aria-hidden="true"><path d="M14 2L3 16.500h8L9.500 26 21 11.500h-8z"/></svg>
+        <h1>Tasklar</h1>
+        <p>Планируй. Записывай. Достигай.</p>
+      </div>
+      <form id="login">
+        <div class="field">${svg('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/>')}<input name="email" type="email" placeholder="Почта" aria-label="Почта" required autocomplete="username"></div>
+        <div class="field">${svg('<rect x="5" y="10" width="14" height="11" rx="2.5"/><path d="M8 10V7.500a4 4 0 018 0V10M12 14.500v2"/>')}<input name="password" type="password" placeholder="Пароль" aria-label="Пароль" required minlength="6" autocomplete="current-password"><button type="button" class="icon" id="eye"></button></div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="go" id="go"><span></span>${svg('<path d="M4 12h16M13 5l7 7-7 7"/>')}</button>
+      </form>
+      <div><button class="glink" id="reset">Забыли пароль?</button></div>
+      <div class="switch"><span id="ask"></span> <button class="glink" id="mode"></button></div>
+    </div>
+  </div>`;
+  const form = $("login"), pass = form.elements.password;
+  let register = false;
+  const paint = () => {
+    $("go").querySelector("span").textContent = register ? "Создать аккаунт" : "Войти";
+    $("ask").textContent = register ? "Уже есть аккаунт?" : "Нет аккаунта?";
+    $("mode").textContent = register ? "Войти" : "Зарегистрироваться";
+    $("reset").hidden = register;
+    pass.autocomplete = register ? "new-password" : "current-password";
+    $("err").textContent = "";
+  };
+  const eye = () => {
+    const hidden = pass.type === "password";
+    $("eye").innerHTML = svg(EYE + (hidden ? '<path d="M4 4l16 16"/>' : ""));
+    $("eye").setAttribute("aria-label", hidden ? "Показать пароль" : "Скрыть пароль");
+  };
+  const run = async fn => {
+    $("err").textContent = "";
+    const go = $("go"); go.disabled = true;
+    try { await fn(form.elements.email.value.trim(), pass.value); }
+    catch (e) { if ($("err")) $("err").textContent = AUTH_ERRORS[e.code] || "Не получилось: " + (e.code || e.message); }
+    finally { go.disabled = false; }
+  };
+  form.onsubmit = e => {
+    e.preventDefault();
+    run((m, p) => (register ? A.createUserWithEmailAndPassword : A.signInWithEmailAndPassword)(auth, m, p));
+  };
+  $("eye").onclick = () => { pass.type = pass.type === "password" ? "text" : "password"; eye(); };
+  $("mode").onclick = () => { register = !register; paint(); };
+  $("reset").onclick = () => form.elements.email.reportValidity() && form.elements.email.value && run(async m => {
+    await A.sendPasswordResetEmail(auth, m);
+    toast("Если аккаунт существует, письмо отправлено");
+  });
+  paint(); eye();
+}
+
+/* ---------- запуск ---------- */
+if (CLOUD) {
+  startCloud().catch(e => {
+    $("root").innerHTML = `<div class="auth"><div class="card authcard"><h1>Не удалось загрузить</h1><p class="err">${esc(e.message)}</p><div class="sub">Проверьте интернет и настройки Firebase, затем обновите страницу.</div></div></div>`;
+  });
+} else {
+  store = localStore();
+  shell();
+  renderApp();
+  addEventListener("storage", e => { if (e.key === LOCAL_KEY) { store = localStore(); renderApp(); } });
+}
+</script>
+</body>
+</html>
